@@ -51,6 +51,9 @@
   .sound{position:fixed;top:1rem;right:1rem;z-index:20;font-family:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.5rem 1rem;cursor:pointer;box-shadow:0 2px 10px rgba(60,40,10,.12);display:flex;align-items:center;gap:.45rem}
   .sound:hover{background:var(--paper2)}
   .sound.off{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .apk{position:fixed;top:1rem;left:1rem;z-index:20;font-family:inherit;font-size:.88rem;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:.5rem 1rem;box-shadow:0 2px 10px rgba(60,40,10,.12);display:flex;align-items:center;gap:.45rem}
+  .apk:hover{opacity:.88}
+  @media (max-width:640px){.apk,.sound{font-size:.78rem;padding:.42rem .8rem}}
   .pics-thumb{background:linear-gradient(160deg,#fbf6ec,#ebdfc6);display:flex;align-items:center;justify-content:center}
   .pics{display:flex;align-items:center;justify-content:center;gap:1.2rem;width:100%;height:100%;padding:1.4rem}
   .pics img{max-width:46%;max-height:80%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(60,40,10,.3));transition:transform .4s ease}
@@ -82,6 +85,7 @@
 </style>
 </head>
 <body>
+<a class="apk" href="descargas/RMI.apk" download="RMI.apk" type="application/vnd.android.package-archive" title="Descarga la aplicación RMI e instálala en tu móvil Android">📱 Descargar apk en tu móvil android</a>
 <button class="sound" id="btnSound" type="button" aria-pressed="false">🔊 Sonido activado</button>
 <header>
   <div class="eyebrow">I.E.S. Alquipir · Cehegín</div>
