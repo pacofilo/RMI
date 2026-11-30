@@ -54,6 +54,7 @@
   .apk{position:fixed;top:1rem;left:1rem;z-index:20;font-family:inherit;font-size:.88rem;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:.5rem 1rem;box-shadow:0 2px 10px rgba(60,40,10,.12);display:flex;align-items:center;gap:.45rem}
   .apk:hover{opacity:.88}
   @media (max-width:640px){.apk,.sound{font-size:.78rem;padding:.42rem .8rem}}
+  @media (max-width:560px){.apk{max-width:calc(100vw - 12.5rem);line-height:1.15;padding:.35rem .8rem}}
   .pics-thumb{background:linear-gradient(160deg,#fbf6ec,#ebdfc6);display:flex;align-items:center;justify-content:center}
   .pics{display:flex;align-items:center;justify-content:center;gap:1.2rem;width:100%;height:100%;padding:1.4rem}
   .pics img{max-width:46%;max-height:80%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(60,40,10,.3));transition:transform .4s ease}
@@ -82,14 +83,98 @@
   .tem .go{padding-top:0}
   .tem .alert{top:1rem;right:1rem}
   @media (max-width:640px){.tem{flex-direction:column;text-align:center;padding:1.4rem}.tem-imgs img{width:90px}}
+  /* ---------- Tablón de anuncios y Notificaciones del profesorado ---------- */
+  header.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1.8rem;max-width:1240px;margin:0 auto;padding:4.4rem 1.2rem 1.4rem;text-align:center}
+  .brand{padding:0 .5rem}
+  .board{display:flex;flex-direction:column;height:290px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(60,40,10,.08);text-align:left;overflow:hidden;position:relative}
+  .board::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--accent)}
+  .b-head{display:flex;align-items:center;gap:.6rem;padding:.8rem .9rem .5rem}
+  .b-head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.35rem;line-height:1.05;flex:1}
+  .b-head h2 em{color:var(--accent)}
+  .b-count{font-size:.72rem;font-weight:700;background:var(--paper2);color:var(--ink2);border-radius:999px;padding:.1rem .5rem}
+  .b-fs{font:600 .76rem 'DM Sans',sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:.3rem .7rem;cursor:pointer;white-space:nowrap}
+  .b-fs:hover{background:var(--paper2)}
+  .b-list{flex:1;overflow-y:auto;padding:0 .9rem .5rem;display:flex;flex-direction:column;gap:.55rem}
+  .b-empty{color:var(--ink2);font-size:.85rem;font-style:italic;margin:auto;text-align:center}
+  .post{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;position:relative}
+  .post .meta{font-size:.72rem;color:var(--ink2);margin-bottom:.15rem;padding-right:1.3rem}
+  .post .meta b{color:var(--accent)}
+  .post .txt{font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .post .txt a{color:var(--accent)}
+  .post .del{position:absolute;top:.3rem;right:.45rem;border:0;background:none;color:var(--ink2);cursor:pointer;font-size:.85rem;opacity:.45}
+  .post .del:hover{opacity:1;color:var(--bad)}
+  .media{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+  .media img{height:70px;max-width:100%;border-radius:8px;object-fit:cover;cursor:zoom-in;border:1px solid var(--line);background:#fff}
+  .media .vthumb{height:70px;min-width:110px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;cursor:pointer;padding:0 .8rem}
+  .media iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+  .b-form{border-top:1px solid var(--line);padding:.5rem .7rem .6rem;display:flex;flex-direction:column;gap:.4rem;background:var(--card)}
+  .b-form textarea{width:100%;resize:none;font:inherit;font-size:.86rem;border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;background:#fff;color:var(--ink);height:2.3rem}
+  .b-form textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .b-row{display:flex;gap:.4rem;align-items:center}
+  .b-row input[type=text]{flex:1;min-width:0;font:inherit;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem;background:#fff;color:var(--ink)}
+  .b-att{font-size:.95rem;border:1px solid var(--line);background:var(--paper);border-radius:999px;width:2rem;height:2rem;cursor:pointer;flex:none}
+  .b-att:hover{background:var(--paper2)}
+  .b-pub{font:700 .8rem 'DM Sans',sans-serif;border:0;background:var(--accent);color:#fff;border-radius:999px;padding:.45rem .95rem;cursor:pointer;flex:none}
+  .b-pub:disabled{opacity:.55;cursor:wait}
+  .b-files{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.72rem}
+  .b-files:empty{display:none}
+  .b-files span{background:var(--paper2);border-radius:999px;padding:.1rem .3rem .1rem .55rem;display:flex;gap:.2rem;align-items:center;max-width:100%}
+  .b-files button{border:0;background:none;cursor:pointer;color:var(--bad);font-weight:700}
+  .board.fs{position:fixed;inset:0;z-index:100;height:auto;border-radius:0;border:0;padding:0 max(0px,calc((100vw - 980px)/2));background:var(--paper)}
+  .board.fs .b-head{padding:1.5rem 1.2rem .9rem}
+  .board.fs .b-head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+  .board.fs .b-fs{font-size:.88rem;padding:.45rem 1rem}
+  .board.fs .b-list{padding:0 1.2rem 1rem;gap:.9rem}
+  .board.fs .post{padding:.9rem 1.1rem;background:var(--card)}
+  .board.fs .post .txt{font-size:1.05rem}
+  .board.fs .post .meta{font-size:.82rem}
+  .board.fs .media img{height:auto;max-height:60vh;max-width:100%;object-fit:contain}
+  .board.fs .b-form{padding:.8rem 1.2rem 1.2rem;background:var(--paper)}
+  .board.fs .b-form textarea{height:6rem;font-size:1rem}
+  .board.fs .b-row input[type=text]{font-size:.9rem;padding:.45rem .9rem}
+  .board.fs .b-pub{font-size:.92rem;padding:.6rem 1.3rem}
+  body.nofl{overflow:hidden}
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(20,15,8,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:2vh 2vw}
+  .lb img{max-width:96vw;max-height:96vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  @media (max-width:980px){header.top{grid-template-columns:1fr;gap:1.1rem}.brand{order:-1}}
 </style>
 </head>
 <body>
 <a class="apk" href="descargas/RMI.apk" download="RMI.apk" type="application/vnd.android.package-archive" title="Descarga la aplicación RMI e instálala en tu móvil Android">📱 Descargar apk en tu móvil android</a>
 <button class="sound" id="btnSound" type="button" aria-pressed="false">🔊 Sonido activado</button>
-<header>
-  <div class="eyebrow">I.E.S. Alquipir · Cehegín</div>
-  <h1><em>RMI</em></h1>
+<header class="top">
+  <section class="board" id="bAnuncios">
+    <div class="b-head"><h2>Tablón de <em>anuncios</em></h2><span class="b-count">0</span><button class="b-fs" type="button" title="Abrir a pantalla completa">⤢ Pantalla completa</button></div>
+    <div class="b-list"></div>
+    <div class="b-form">
+      <textarea rows="2"></textarea>
+      <div class="b-files"></div>
+      <div class="b-row">
+        <input type="text" class="b-who" placeholder="Tu nombre" maxlength="60">
+        <button class="b-att" type="button" title="Añadir fotos o vídeos">📎</button>
+        <input type="file" accept="image/*,video/*" multiple hidden>
+        <button class="b-pub" type="button">Publicar</button>
+      </div>
+    </div>
+  </section>
+  <div class="brand">
+    <div class="eyebrow">I.E.S. Alquipir · Cehegín</div>
+    <h1><em>RMI</em></h1>
+  </div>
+  <section class="board" id="bProfes">
+    <div class="b-head"><h2>Notificaciones generales <em>del profesorado</em></h2><span class="b-count">0</span><button class="b-fs" type="button" title="Abrir a pantalla completa">⤢ Pantalla completa</button></div>
+    <div class="b-list"></div>
+    <div class="b-form">
+      <textarea rows="2"></textarea>
+      <div class="b-files"></div>
+      <div class="b-row">
+        <input type="text" class="b-who" placeholder="Tu nombre" maxlength="60">
+        <button class="b-att" type="button" title="Añadir fotos o vídeos">📎</button>
+        <input type="file" accept="image/*,video/*" multiple hidden>
+        <button class="b-pub" type="button">Publicar</button>
+      </div>
+    </div>
+  </section>
 </header>
 
 <script src="rmi-sync.js?v=2"></script>
@@ -253,6 +338,204 @@ document.querySelectorAll(".card").forEach(card => {
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } }), {threshold: .08});
 document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay = (i * 80) + "ms"; io.observe(c); });
+</script>
+<script>
+/* ---------- Tablón de anuncios y Notificaciones generales del profesorado ----------
+   Se guardan en la hoja de Google de la web (igual que las anotaciones de las aulas), así que todos ven lo mismo.
+   Las fotos se reducen y se guardan junto al mensaje; los vídeos (y las fotos, si está disponible)
+   se suben a la carpeta «RMI · Tablón» de Google Drive a través del Apps Script. */
+(() => {
+  const BOARDS = [
+    {id: "bAnuncios", key: "tablon-anuncios-v1", ph: "Escribe un anuncio…"},
+    {id: "bProfes",   key: "tablon-profesorado-v1", ph: "Escribe una notificación para el profesorado…"},
+  ];
+  const URL_SYNC = typeof RMI_SYNC_URL !== "undefined" ? RMI_SYNC_URL : "";
+  const MAX_VIDEO_MB = 25;
+  const NEED_SCRIPT = "Para subir vídeos hay que actualizar el Apps Script de la web (el programa de Google que guarda los datos). " +
+                      "Mientras tanto, puedes pegar en el texto el enlace del vídeo (YouTube o Google Drive).";
+  let driveOK = null;   // null: aún no se sabe si el Apps Script admite subir archivos
+
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const getWho = () => { try { return localStorage.getItem("infortec-who") || ""; } catch (e) { return ""; } };
+  const setWho = w => { try { if (w) localStorage.setItem("infortec-who", w); } catch (e) {} };
+  const ytIds = s => [...String(s || "").matchAll(/(?:youtube\.com\/(?:watch\?(?:[^\s]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/g)].map(m => m[1]);
+  const driveImg = id => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
+  const driveVid = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+
+  /* ---------- Archivos ---------- */
+  const readB64 = blob => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(blob); });
+  const loadImg = file => new Promise((ok, ko) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("No se puede leer la imagen «" + file.name + "».")); i.src = u; });
+  function jpeg(img, max, q){
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", q);
+  }
+  async function shrink(img, maxChars){            // foto lo bastante pequeña para guardarla en la hoja
+    let d = 1400, q = .78, url = "";
+    for (let i = 0; i < 16; i++) {
+      url = jpeg(img, d, q);
+      if (url.length <= maxChars) return url;
+      if (q > .5) q -= .08; else d = Math.round(d * .8);
+    }
+    return url;
+  }
+  async function upload(blob, name, mime){
+    const r = await fetch(URL_SYNC, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({action: "subir", name, mime, data: await readB64(blob)})});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "Error al subir");
+    return j.id;
+  }
+  const oldScript = e => /no válida/i.test(e && e.message || "");
+
+  /* ---------- Visor de fotos ---------- */
+  function lightbox(src){
+    const d = document.createElement("div");
+    d.className = "lb"; d.innerHTML = `<img src="${esc(src)}" alt="">`;
+    d.addEventListener("click", () => d.remove());
+    (document.fullscreenElement || document.body).appendChild(d);
+  }
+
+  /* ---------- Cada ventana ---------- */
+  BOARDS.forEach(b => {
+    const el = b.el = document.getElementById(b.id);
+    if (!el) return;
+    let data = lsGet(b.key, {});
+    let files = [];
+    const list = el.querySelector(".b-list"), count = el.querySelector(".b-count"), btnFs = el.querySelector(".b-fs");
+    const ta = el.querySelector("textarea"), who = el.querySelector(".b-who"), inp = el.querySelector("input[type=file]");
+    const chips = el.querySelector(".b-files"), pub = el.querySelector(".b-pub");
+    ta.placeholder = b.ph; who.value = getWho();
+
+    function render(){
+      const fs = el.classList.contains("fs");
+      const posts = Object.entries(data).filter(([, p]) => p).sort((a, c) => (c[1].ts || 0) - (a[1].ts || 0));
+      count.textContent = posts.length;
+      if (!posts.length) { list.innerHTML = `<p class="b-empty">Todavía no hay mensajes. ¡Escribe el primero!</p>`; return; }
+      list.innerHTML = posts.map(([id, p]) => {
+        const media = (p.media || []).map(m => {
+          if (m.t === "img") { const src = m.d || driveImg(m.id); return `<img src="${esc(src)}" alt="" loading="lazy" data-big="${esc(src)}">`; }
+          if (m.t === "vid") return fs ? `<iframe src="${driveVid(m.id)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`
+                                       : `<span class="vthumb" data-open>🎬 ${esc(m.n || "Vídeo")}</span>`;
+          return "";
+        }).concat(ytIds(p.note).map(y => fs ? `<iframe src="https://www.youtube-nocookie.com/embed/${y}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+                                            : `<span class="vthumb" data-open>▶ Vídeo de YouTube</span>`)).join("");
+        return `<article class="post" data-id="${esc(id)}">
+          <button class="del" type="button" title="Borrar este mensaje">✕</button>
+          <div class="meta">${p.who ? `<b>${esc(p.who)}</b> · ` : ""}${esc(p.date || "")}</div>
+          ${p.note ? `<div class="txt">${linkify(p.note)}</div>` : ""}
+          ${media ? `<div class="media">${media}</div>` : ""}
+        </article>`;
+      }).join("");
+    }
+
+    const sync = (typeof RMISync !== "undefined" && RMISync.enabled)
+      ? RMISync.attach(b.key, () => data, d => { data = d; lsSet(b.key, data); render(); })
+      : {push(){}};
+    const save = () => { lsSet(b.key, data); render(); sync.push(); };
+
+    function paintFiles(){
+      chips.innerHTML = files.map((f, i) => `<span>${f.type.startsWith("video/") ? "🎬" : "🖼"} ${esc(f.name)} <button type="button" data-i="${i}" title="Quitar">×</button></span>`).join("");
+    }
+    el.querySelector(".b-att").addEventListener("click", () => inp.click());
+    inp.addEventListener("change", () => {
+      [...inp.files].forEach(f => { if (/^(image|video)\//.test(f.type)) files.push(f); });
+      inp.value = ""; paintFiles();
+    });
+    chips.addEventListener("click", e => { const i = e.target.dataset.i; if (i !== undefined) { files.splice(+i, 1); paintFiles(); } });
+
+    async function publish(){
+      const note = ta.value.trim();
+      if (!note && !files.length) { ta.focus(); return; }
+      const name = who.value.trim(); setWho(name);
+      pub.disabled = true; pub.textContent = files.length ? "Subiendo…" : "Publicando…";
+      try {
+        const media = [];
+        const nImg = files.filter(f => f.type.startsWith("image/")).length || 1;
+        for (const f of files) {
+          if (f.type.startsWith("video/")) {
+            if (f.size > MAX_VIDEO_MB * 1048576) throw new Error(`El vídeo «${f.name}» pesa más de ${MAX_VIDEO_MB} MB. Súbelo a YouTube o a Drive y pega aquí el enlace.`);
+            if (driveOK === false) throw new Error(NEED_SCRIPT);
+            try { media.push({t: "vid", id: await upload(f, f.name, f.type || "video/mp4"), n: f.name}); driveOK = true; }
+            catch (e) { if (oldScript(e)) { driveOK = false; throw new Error(NEED_SCRIPT); } throw e; }
+          } else {
+            const img = await loadImg(f);
+            let done = false;
+            if (driveOK !== false) {
+              try {
+                const blob = await (await fetch(jpeg(img, 2000, .85))).blob();
+                media.push({t: "img", id: await upload(blob, f.name.replace(/\.\w+$/, "") + ".jpg", "image/jpeg")});
+                driveOK = true; done = true;
+              } catch (e) { if (oldScript(e)) driveOK = false; else throw e; }
+            }
+            if (!done) media.push({t: "img", d: await shrink(img, Math.floor(40000 / nImg))});
+          }
+        }
+        const rec = {note, who: name, date: new Date().toLocaleString("es-ES", {dateStyle: "short", timeStyle: "short"}), ts: Date.now(), media};
+        if (JSON.stringify(rec).length > 49000) throw new Error("El mensaje es demasiado grande. Prueba con menos fotos o con un texto más corto.");
+        data[`p${rec.ts}${Math.random().toString(36).slice(2, 6)}`] = rec;
+        ta.value = ""; files = []; paintFiles();
+        save();
+        list.scrollTop = 0;
+      } catch (e) {
+        alert(e.message || "No se ha podido publicar.");
+      } finally {
+        pub.disabled = false; pub.textContent = "Publicar";
+      }
+    }
+    pub.addEventListener("click", publish);
+    ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) publish(); });
+
+    list.addEventListener("click", e => {
+      const big = e.target.closest("[data-big]");
+      if (big) { lightbox(big.dataset.big); return; }
+      if (e.target.closest("[data-open]")) { openFs(); return; }
+      const del = e.target.closest(".del");
+      if (del) {
+        const id = del.closest(".post").dataset.id, p = data[id];
+        if (!p || !confirm("¿Borrar este mensaje para todos?")) return;
+        const ids = (p.media || []).filter(m => m.id).map(m => m.id);
+        delete data[id]; save();
+        if (ids.length && URL_SYNC) fetch(URL_SYNC, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({action: "borrar", ids})}).catch(() => {});
+      }
+    });
+
+    /* Pantalla completa */
+    function openFs(){
+      if (el.classList.contains("fs")) return;
+      el.classList.add("fs"); document.body.classList.add("nofl");
+      btnFs.textContent = "✕ Cerrar"; btnFs.title = "Volver a la portada";
+      render();
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    }
+    function closeFs(){
+      if (!el.classList.contains("fs")) return;
+      el.classList.remove("fs"); document.body.classList.remove("nofl");
+      btnFs.textContent = "⤢ Pantalla completa"; btnFs.title = "Abrir a pantalla completa";
+      if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {});
+      render();
+    }
+    b.closeFs = closeFs;
+    btnFs.addEventListener("click", () => el.classList.contains("fs") ? closeFs() : openFs());
+    el.querySelector(".b-head h2").addEventListener("click", openFs);
+    render();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    BOARDS.forEach(b => { if (b.el && b.el.classList.contains("fs") && !document.fullscreenElement) b.closeFs(); });
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    const lb = document.querySelector(".lb");
+    if (lb) { lb.remove(); return; }
+    BOARDS.forEach(b => b.closeFs && b.closeFs());
+  });
+})();
 </script>
 <script>
 /* Registro del service worker: convierte la web en app instalable (PWA) */
