@@ -161,6 +161,8 @@
   .np-item .t span{color:var(--accent)}
   .np-item .x{font-size:.82rem;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .np-item .m{font-size:.72rem;color:var(--ink2);margin-top:.1rem}
+  .np-item .tg{margin-top:.3rem;font:600 .7rem 'DM Sans',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:.15rem .6rem;cursor:pointer}
+  .np-item .tg:hover{background:var(--paper2);color:var(--accent)}
   .np-empty{padding:1.4rem 1rem;text-align:center;color:var(--ink2);font-size:.88rem}
   .np-foot{display:flex;justify-content:center;padding:.55rem;border-top:1px solid var(--line);background:var(--paper)}
   .np-foot:empty{display:none}
@@ -662,6 +664,7 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
           <div class="t"><span>${esc(i.aula)}</span> · ${esc(i.equipo)}${i.extra.length ? " (" + esc(i.extra.join(", ")) + ")" : ""}</div>
           ${i.note ? `<div class="x">${esc(i.note)}</div>` : ""}
           <div class="m">${i.st === "bad" ? "No funciona" : "Con incidencias"}${i.who ? " · <b>" + esc(i.who) + "</b>" : ""}${i.date ? " · " + esc(i.date) : ""}</div>
+          <button type="button" class="tg">${seen.has(i.sig) ? "● Marcar como no leído" : "✓ Marcar como leído"}</button>
         </div>
       </a>`).join("") : `<div class="np-empty">No hay ningún equipo con incidencias. 🎉</div>`;
     foot.innerHTML = ("Notification" in window && Notification.permission === "default")
@@ -670,6 +673,7 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
     if (perm) perm.onclick = () => Notification.requestPermission().then(paint);
   }
 
+  function markUnread(sig){ lsSet(K_SEEN, lsGet(K_SEEN, []).filter(s => s !== sig)); paint(); }
   function markRead(sigs){ const seen = new Set(lsGet(K_SEEN, [])); sigs.forEach(s => seen.add(s)); lsSet(K_SEEN, [...seen].filter(s => items.some(i => i.sig === s))); paint(); }
 
   /* Se llama cada vez que llegan datos nuevos de la hoja */
@@ -693,7 +697,15 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
   document.addEventListener("click", e => { if (panel.classList.contains("open") && !panel.contains(e.target) && e.target !== bell) { panel.classList.remove("open"); bell.setAttribute("aria-expanded", "false"); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape") panel.classList.remove("open"); });
   document.getElementById("nAllRead").addEventListener("click", () => markRead(items.map(i => i.sig)));
-  list.addEventListener("click", e => { const a = e.target.closest(".np-item"); if (a) markRead([a.dataset.sig]); });
+  list.addEventListener("click", e => {
+    const a = e.target.closest(".np-item"); if (!a) return;
+    if (e.target.closest(".tg")) {          // botón leído / no leído: cambia el estado sin entrar en el aula
+      e.preventDefault(); e.stopPropagation();
+      if (a.classList.contains("new")) markRead([a.dataset.sig]); else markUnread(a.dataset.sig);
+      return;
+    }
+    markRead([a.dataset.sig]);
+  });
 
   window.rmiNotif();
 })();
