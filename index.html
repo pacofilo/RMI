@@ -642,7 +642,7 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
   /* ---------- Avisos push al móvil (suenan aunque la web o la app estén cerradas) ---------- */
   const VAPID = "BIEEto3zfFPp27TE4BT-pQEsLmNePwDyx2GsIkSb6Ohes-FnUPj5HZ4Gzvp2rGnJLiE1oLGNNwAimkajWiyCGEU";
   const pushOK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-  let pushOn = lsGet("rmi-push-on", false), pushBusy = false;
+  let pushOn = lsGet("rmi-push-on", false), pushBusy = false, pushForm = false;
   const b64 = s => { const t = (s + "===".slice((s.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"); return Uint8Array.from(atob(t), c => c.charCodeAt(0)); };
   const postSync = body => fetch(RMI_SYNC_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)}).then(r => r.json());
 
@@ -651,23 +651,35 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
     if (!pushOK) h = `<span style="font-size:.75rem;color:var(--ink2)">Este navegador no admite avisos al móvil.</span>`;
     else if (Notification.permission === "denied") h = `<span style="font-size:.75rem;color:var(--ink2);text-align:center">🔕 Los avisos están bloqueados. Actívalos en los ajustes de notificaciones del navegador o de la app y vuelve a entrar.</span>`;
     else if (pushOn) h = `<button type="button" id="nPush" data-on="1">🔔 Avisos con sonido activados en este dispositivo · Desactivar</button>`;
-    else h = `<button type="button" id="nPush" style="background:var(--accent);color:#fff;border-color:var(--accent)">🔔 Activar avisos con sonido en este dispositivo</button>`;
+    else if (pushForm) h = `<form id="nPushF" style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;justify-content:center">
+        <input id="nClave" type="password" inputmode="numeric" autocomplete="off" placeholder="Código del responsable" style="font:inherit;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem;width:11rem">
+        <button type="submit" style="background:var(--accent);color:#fff;border-color:var(--accent)">🔔 Activar avisos</button>
+        <button type="button" id="nPushX">Cancelar</button></form>`;
+    else h = `<button type="button" id="nPushShow" style="border:0;background:none;color:var(--ink2);font-size:.7rem;padding:.1rem">🔒 Avisos al móvil (solo para el responsable)</button>`;
     if (pushBusy) h = `<span style="font-size:.75rem;color:var(--ink2)">⏳ Un momento…</span>`;
     foot.innerHTML = h;
     const btn = document.getElementById("nPush");
-    if (btn) btn.onclick = () => (btn.dataset.on ? pushOff() : pushActivar());
+    if (btn) btn.onclick = () => pushOff();
+    const show = document.getElementById("nPushShow");
+    if (show) show.onclick = e => { e.stopPropagation(); pushForm = true; paintPush(); document.getElementById("nClave").focus(); };
+    const f = document.getElementById("nPushF");
+    if (f) {
+      f.onsubmit = e => { e.preventDefault(); pushActivar(document.getElementById("nClave").value.trim()); };
+      document.getElementById("nPushX").onclick = e => { e.stopPropagation(); pushForm = false; paintPush(); };
+    }
   }
-  async function pushActivar(){
+  async function pushActivar(clave){
+    if (!clave) return;
     pushBusy = true; paintPush();
     try {
       if (await Notification.requestPermission() !== "granted") throw new Error("permiso");
       const reg = await navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready);
       const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(VAPID)});
-      const j = await postSync({action: "suscribir", sub: sub.toJSON()});
-      if (!j.ok) throw new Error(j.error || "servidor");
-      pushOn = true; lsSet("rmi-push-on", true); lsSet("rmi-push-dia", new Date().toDateString());
+      const j = await postSync({action: "suscribir", sub: sub.toJSON(), clave});
+      if (!j.ok) { if (j.error === "Código incorrecto") await sub.unsubscribe().catch(() => {}); throw new Error(j.error || "servidor"); }
+      pushOn = true; pushForm = false; lsSet("rmi-push-on", true); lsSet("rmi-push-clave", clave); lsSet("rmi-push-dia", new Date().toDateString());
     } catch (e) {
-      if (Notification.permission !== "denied") alertaPush("No se han podido activar los avisos (" + e.message + "). Inténtalo de nuevo.");
+      if (Notification.permission !== "denied") alertaPush(e.message === "Código incorrecto" ? "Código incorrecto." : "No se han podido activar los avisos (" + e.message + "). Inténtalo de nuevo.");
     }
     pushBusy = false; paintPush();
   }
@@ -677,14 +689,14 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
       const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
       if (sub) { await postSync({action: "desuscribir", sub: sub.toJSON()}).catch(() => {}); await sub.unsubscribe(); }
     } catch (e) {}
-    pushOn = false; lsSet("rmi-push-on", false); pushBusy = false; paintPush();
+    pushOn = false; lsSet("rmi-push-on", false); lsSet("rmi-push-clave", ""); pushBusy = false; paintPush();
   }
   function alertaPush(t){ const d = document.createElement("div"); d.textContent = t; d.style.cssText = "font-size:.75rem;color:var(--bad);text-align:center;padding:.3rem"; setTimeout(() => foot.appendChild(d), 0); }
   /* Una vez al día vuelve a enviar la suscripción, por si el navegador la ha renovado */
   if (pushOK && pushOn && Notification.permission === "granted" && lsGet("rmi-push-dia", "") !== new Date().toDateString()) {
     navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(async sub => {
       if (!sub) sub = await (await navigator.serviceWorker.ready).pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(VAPID)});
-      const j = await postSync({action: "suscribir", sub: sub.toJSON()});
+      const j = await postSync({action: "suscribir", sub: sub.toJSON(), clave: lsGet("rmi-push-clave", "")});
       if (j.ok) lsSet("rmi-push-dia", new Date().toDateString());
     }).catch(() => {});
   }
@@ -712,6 +724,7 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
   bell.addEventListener("click", e => { e.stopPropagation(); const o = panel.classList.toggle("open"); bell.setAttribute("aria-expanded", String(o)); });
   document.addEventListener("click", e => { if (panel.classList.contains("open") && !panel.contains(e.target) && e.target !== bell) { panel.classList.remove("open"); bell.setAttribute("aria-expanded", "false"); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape") panel.classList.remove("open"); });
+  foot.addEventListener("click", e => e.stopPropagation());   // el pie se repinta al pulsar: que no cierre el panel
   document.getElementById("nAllRead").addEventListener("click", () => markRead(items.map(i => i.sig)));
   list.addEventListener("click", e => {
     const a = e.target.closest(".np-item"); if (!a) return;

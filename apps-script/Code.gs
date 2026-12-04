@@ -16,6 +16,9 @@ const HOJA_AVISOS = "avisos";
    (aquí o en Configuración del proyecto > Propiedades del script, con el nombre VAPID_PRIVADA). */
 const VAPID_PUBLICA = "BIEEto3zfFPp27TE4BT-pQEsLmNePwDyx2GsIkSb6Ohes-FnUPj5HZ4Gzvp2rGnJLiE1oLGNNwAimkajWiyCGEU";
 const VAPID_PRIVADA = "" || PropertiesService.getScriptProperties().getProperty("VAPID_PRIVADA");
+/* Código que hay que escribir en la web para activar los avisos en un dispositivo (solo el responsable lo sabe).
+   Como la privada, NO se sube a GitHub: va aquí en el Apps Script o en Propiedades del script (AVISOS_CLAVE). */
+const AVISOS_CLAVE = "" || PropertiesService.getScriptProperties().getProperty("AVISOS_CLAVE");
 const ESTADOS = {ok: "Funciona bien", warn: "Con incidencias", bad: "No funciona", "": "Sin revisar"};
 
 function hoja_() {
@@ -70,7 +73,7 @@ function doPost(e) {
   try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ok: false, error: "Petición no válida"}); }
   try {
     if (b.action === "subir") return subir_(b);
-    if (b.action === "suscribir") return suscribir_(b.sub, true);
+    if (b.action === "suscribir") return (AVISOS_CLAVE && String(b.clave || "") === String(AVISOS_CLAVE)) ? suscribir_(b.sub, true) : json_({ok: false, error: "Código incorrecto"});
     if (b.action === "desuscribir") return suscribir_(b.sub, false);
     if (b.action === "borrar") {
       (b.ids || []).forEach(id => { try { DriveApp.getFileById(id).setTrashed(true); } catch (err) {} });

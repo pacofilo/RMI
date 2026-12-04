@@ -4,7 +4,7 @@
    También recibe los avisos push: cuando un compañero anota una incidencia, muestra la notificación (con sonido)
    aunque la web o la app estén cerradas. */
 importScripts("rmi-sync.js", "tematicas-data.js", "rmi-nombres.js");
-const CACHE = "rmi-v15";
+const CACHE = "rmi-v16";
 const PAGES = ["./", "./index.html", "./aula-infortec.html", "./aula-multimedia.html", "./sala-profesorado.html",
                "./aula-edit.html", "./ciclo-i.html", "./ciclo-ii.html",
                "./aulas-tematicas.html", "./aula-tematica.html", "./tematicas-data.js",
